@@ -54,3 +54,23 @@ A continuación se presentan las pantallas principales diseñadas para la soluci
 
 ---
 *Proyecto desarrollado para el ramo Interacción Humano-Computador - Universidad Mayor.*
+
+---
+
+## 🔄 Unidad 3: Evaluación e Iteración (Diciembre 2026)
+Este repositorio ha evolucionado para incluir la fase de validación empírica del prototipo CO-HUB. Se evaluó la solución diseñada en la Unidad 2 mediante pruebas con usuarios reales, heurísticas de Nielsen y estándares WCAG 2.1 AA.
+
+### 📄 Nuevos Entregables
+- **[📑 Informe de Evaluación Integral](docs/Castro-Paredes-Eduardo-IHC-Trabajo-Unidad-03.pdf)**: Documento completo con planificación, métricas (SUS 67/100, Tasa de Éxito 80%), análisis cualitativo/cuantitativo y propuestas de rediseño justificadas.
+- **[💻 Prototipo Web Funcional](web-app/)**: Implementación en HTML/CSS/JS del flujo de reserva, incluyendo iteraciones basadas en hallazgos de usabilidad (feedback visual, contraste WCAG AA, modal personalizado).
+- **[📸 Evidencias de Evaluación](evidence/)**: Registro fotográfico de sesiones de prueba, capturas de herramientas de accesibilidad (WebAIM) y mockups comparativos "Antes vs. Después".
+
+### 🔗 Trazabilidad con Unidad 2
+La evaluación se realizó directamente sobre el artefacto definido en [Castro-Paredes-Eduardo-IHC-Trabajo-Unidad-02.pdf](docs/Castro-Paredes-Eduardo-IHC-Trabajo-Unidad-02.pdf), validando los principios de Diseño Emocional y Modelo Conceptual previamente establecidos. Los hallazgos críticos (ej: falta de feedback en filtros, alert nativos) surgieron de confrontar ese diseño teórico con el uso real.
+
+### 🛠️ Mejoras Implementadas tras Evaluación
+| Hallazgo Crítico | Solución Iterada | Estado |
+| :--- | :--- | :--- |
+| Contraste insuficiente en filtros (2.8:1) | Ajuste a tono #00827E (4.67:1) cumpliendo WCAG AA | ✅ Implementado en `web-app/style.css` |
+| Alert nativo rompe inmersión | Modal personalizado integrado con diseño CO-HUB | ✅ Implementado en `web-app/script.js` |
+| Falta de feedback inmediato en filtros | Estado visual activo + contador "0 salas" contextual | ✅ Implementado en `web-app/script.js` |

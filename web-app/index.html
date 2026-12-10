@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CO-HUB · Reserva de Espacios Coworking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button id="backBtn" class="back-link hidden" data-action="back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Volver
+      </button>
+      <span class="brand"><span class="brand-mark">C</span>CO·HUB</span>
+      <nav class="topnav">
+        <button class="nav-link" data-nav="home" data-screen="home">Inicio</button>
+        <button class="nav-link" data-nav="search" data-screen="home">Buscar</button>
+        <button class="nav-link" data-nav="res" data-screen="reservations">Mis Reservas</button>
+      </nav>
+      <span class="user-chip">
+        <span class="avatar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+        María C.
+      </span>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <section id="screen-home" class="screen">
+        <div class="hero">
+          <span class="eyebrow">¡Hola, Usuario! 👋</span>
+          <h1>¿Qué espacio necesitas hoy?</h1>
+          <p>Reserva salas de reuniones y espacios de coworking con proyector, pizarra o zona de silencio en segundos.</p>
+        </div>
+
+        <div class="card search-panel">
+          <div class="search-row">
+            <div class="field-group">
+              <label for="dateSelect">Fecha</label>
+              <div class="control">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <select id="dateSelect">
+                  <option value="hoy">Hoy (9 Dic)</option>
+                  <option value="manana">Mañana (10 Dic)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Horario</label>
+              <div class="control time-range">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <select id="startSelect"></select>
+                <span class="dash">–</span>
+                <select id="endSelect"></select>
+              </div>
+            </div>
+          </div>
+          <div class="field-group filters-field">
+            <label>Filtros</label>
+            <div class="filters-options">
+              <label class="chk"><input type="checkbox" id="fProyector"><span class="pill">Proyector</span></label>
+              <label class="chk"><input type="checkbox" id="fPizarra"><span class="pill">Pizarra</span></label>
+              <label class="chk"><input type="checkbox" id="fSilencio"><span class="pill">Silencio</span></label>
+            </div>
+          </div>
+          <div class="search-cta">
+            <button class="btn-primary" id="searchBtn" data-action="search">BUSCAR SALAS DISPONIBLES</button>
+          </div>
+        </div>
+
+        <div class="features">
+          <div class="feature card">
+            <span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+            <div><h3>Reserva en segundos</h3><p>Elige sala, horario y confirma con un solo clic.</p></div>
+          </div>
+          <div class="feature card">
+            <span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+            <div><h3>Salas equipadas</h3><p>Proyector, pizarra, Wifi de alta velocidad y más.</p></div>
+          </div>
+          <div class="feature card">
+            <span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+            <div><h3>Confirmación inmediata</h3><p>Recibe tu código de acceso al instante.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-results" class="screen hidden">
+        <div class="page-head">
+          <h2>Salas Disponibles</h2>
+          <span id="resultsCount" class="count-badge"></span>
+        </div>
+        <div id="resultsList" class="room-grid"></div>
+      </section>
+
+      <section id="screen-no-results" class="screen hidden">
+        <div class="center-wrap">
+          <div class="card empty-card">
+            <div class="big-icon">
+              <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h2 class="empty-title">No hay salas disponibles para este horario</h2>
+            <p class="empty-sub">Te sugerimos probar en estos horarios:</p>
+            <ul id="suggestionList" class="suggestion-list"></ul>
+            <div class="center-cta">
+              <button class="btn-primary" id="otherDatesBtn" data-action="other-dates">VER OTRAS FECHAS</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-detail" class="screen hidden">
+        <div id="detailContent"></div>
+      </section>
+
+      <section id="screen-confirm" class="screen hidden">
+        <div class="center-wrap">
+          <div class="card confirm-card">
+            <div class="check-circle">
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h2 class="confirm-title">¡RESERVA EXITOSA!</h2>
+            <p class="confirm-sub">Has reservado correctamente:</p>
+            <div class="summary-box">
+              <div class="summary-line">
+                <span class="s-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                <strong id="cfDate"></strong>
+              </div>
+              <div class="summary-line">
+                <span class="s-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+                <strong id="cfTime"></strong>
+              </div>
+              <div class="summary-line">
+                <span class="s-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                <strong id="cfRoom"></strong>
+              </div>
+            </div>
+            <p class="code-line">Tu código de acceso es: <strong id="cfCode" class="code"></strong></p>
+            <div class="confirm-actions">
+              <button class="btn-primary" id="goAgendaBtn" data-action="agenda">VER EN MI AGENDA</button>
+              <button class="btn-primary btn-blue" id="goHomeBtn" data-action="go-home">VOLVER AL INICIO</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-reservations" class="screen hidden">
+        <div class="page-head">
+          <h2>Mis Próximas Reservas</h2>
+        </div>
+        <div id="reservationsList" class="res-list"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      © 2026 CO·HUB — Reserva de Espacios Coworking · Prototipo para pruebas de usabilidad
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

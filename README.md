@@ -1,77 +1,63 @@
-# 📅 Proyecto IHC: Sistema de Reserva de Espacios Coworking
+# 📅 Proyecto IHC: Sistema de Reserva de Espacios Coworking (CO-HUB)
 
-## 👥 Integrante del Equipo
-- Eduardo Castro Paredes
+## 👤 Autor
+- **Eduardo Castro Paredes**
+- *Asignatura:* Interacción Humano-Computador - Universidad Mayor
 
+## 📝 Descripción General
+Este repositorio documenta el ciclo completo de diseño e iteración de **CO-HUB**, una solución digital para la gestión eficiente de reservas de salas de coworking. El proyecto evoluciona desde la concepción teórica (Unidad 2) hasta la validación empírica y rediseño basado en evidencia (Unidad 3), demostrando la aplicación rigurosa de principios de Diseño de Interacción, Usabilidad y Accesibilidad.
 
-## 📝 Descripción del Proyecto
-Diseño de interacción para una aplicación móvil orientada a la gestión eficiente de reservas de salas de reunión y espacios de coworking. El objetivo es solucionar problemas de visibilidad en tiempo real, conflictos de horario y falta de retroalimentación en entornos universitarios o corporativos.
-
-Este repositorio contiene la documentación completa del proceso de diseño, desde el descubrimiento de requisitos hasta el prototipado de alta fidelidad, aplicando los conceptos de la Unidad 2 de Interacción Humano-Computador.
+---
 
 ## 📂 Estructura del Repositorio
 
-- **[📄 docs/](docs/)**: Contiene el informe técnico final: [Castro-Paredes-Eduardo-IHC-Trabajo-Unidad-02.pdf](docs/Castro-Paredes-Eduardo-IHC-Trabajo-Unidad-02.pdf).
-- **[🎨 prototypes/](prototypes/)**: 
-  - Wireframes de baja fidelidad (versiones estructurales en texto/ASCII).
-  - Propuestas de interfaz gráfica de alta fidelidad (7 imágenes `.jpeg` y `.png` correspondientes a las pantallas principales del flujo).
-- **[🖼️ assets/](assets/)**: Recursos gráficos de soporte, incluyendo el diagrama de flujo del usuario (`Diagrama-de-Flujo.png`).
-- **README.md**: Documento principal ubicado en la raíz del repositorio, que funciona como portada del proyecto. Explica el propósito de la solución, presenta a los integrantes del equipo y facilita la navegación visual hacia los prototipos.
+| Carpeta | Contenido | Unidad |
+| :--- | :--- | :--- |
+| **[📄 docs/](docs/)** | Informes técnicos finales: [Unidad 02](docs/Castro-Paredes-Eduardo-IHC-Trabajo-Unidad-02.pdf) y [Unidad 03](docs/Castro-Paredes-Eduardo-IHC-Trabajo-Unidad-03.pdf). | U2 + U3 |
+| **[💻 web-app/](web-app/)** | Prototipo web funcional (HTML/CSS/JS) con iteraciones post-evaluación. Archivo principal: `coworking-app-prototipo.html`. | U3 |
+| **[📸 evidence/](evidence/)** | Evidencias visuales de evaluación: capturas de usabilidad, accesibilidad (WebAIM) y mockups comparativos "Antes vs. Después". | U3 |
+| **[🎥 video-sesion-usabilidad/](video-sesion-usabilidad/)** | Grabación completa de sesión de prueba moderada (interacción táctil + verbalizaciones). | U3 |
+| **[🎨 prototypes/](prototypes/)** | Wireframes ASCII y propuestas visuales estáticas de alta fidelidad (7 pantallas). | U2 |
+| **[🖼️ assets/](assets/)** | Recursos gráficos de soporte (Diagrama de Flujo). | U2 |
 
-## 🎨 Prototipado y Evidencias
+---
 
-### Flujo de Usuario
-El sistema sigue un flujo lineal optimizado para completar la reserva en menos de 4 pasos:
-1. Inicio y Filtros.
-2. Selección de Sala Disponible.
-3. Detalle y Confirmación.
-4. Éxito y Comprobante.
+## 🔄 Evolución del Proyecto: De la Concepción a la Iteración
 
-![Diagrama de Flujo](assets/Diagrama-de-Flujo.png)
+### Fase 1: Diseño Conceptual (Unidad 2)
+Se definió el problema de interacción mediante descubrimiento de requisitos, seleccionando la metáfora **"Agenda Compartida Digital"** y un Modelo Conceptual centrado en Transparencia e Inmediatez. Se prototiparon 7 pantallas clave optimizadas para contexto móvil.
 
-### Galería de Prototipos Visuales
-A continuación se presentan las pantallas principales diseñadas para la solución:
+-   **Metáfora:** Agenda Compartida Digital.
+-   **Enfoque:** Eficiencia móvil (<4 pasos) y claridad en retroalimentación.
+-   **Artefactos:** Ver carpeta `/prototypes/` y `/assets/Diagrama-de-Flujo.png`.
 
-#### 1. Inicio y Búsqueda
-![Pantalla Home](prototypes/Imagen-Pantalla-01.jpeg)
+### Fase 2: Evaluación e Iteración (Unidad 3)
+El prototipo fue sometido a evaluación heurística (Nielsen), pruebas con usuarios reales, métricas SUS/Tasa de Éxito y verificación WCAG 2.1 AA. Los hallazgos revelaron una brecha entre funcionalidad (80% éxito) y percepción emocional (SUS 67), identificando problemas críticos de comunicación del sistema.
 
-#### 2. Resultados de Búsqueda
-![Pantalla Resultados](prototypes/Imagen-Pantalla-02.jpeg)
+#### 🛠️ Mejoras Implementadas tras Evaluación
+| Hallazgo Crítico | Solución Iterada | Ubicación Técnica |
+| :--- | :--- | :--- |
+| Contraste insuficiente en filtros (2.8:1) | Ajuste a tono #00827E (4.67:1) cumpliendo WCAG AA | `web-app/style.css` |
+| Alert nativo rompe inmersión | Modal personalizado integrado CO-HUB | `web-app/script.js` |
+| Falta de feedback inmediato en filtros | Estado visual activo + contador "0 salas" contextual | `web-app/script.js` |
+| Navegación por teclado deficiente | Gestión programática de foco (`element.focus()`) | `web-app/script.js` |
 
-#### 3. Confirmación de Reserva
-![Pantalla Confirmacion](prototypes/Imagen-Pantalla-03.jpeg)
+> **🔗 Trazabilidad:** Cada mejora responde directamente a evidencia documentada en el [Informe Unidad 03](docs/Castro-Paredes-Eduardo-IHC-Trabajo-Unidad-03.pdf) y respaldada por archivos en `/evidence/` y `/video-sesion-usabilidad/`.
 
-*(Puedes agregar más imágenes aquí si lo deseas, siguiendo el mismo formato)*
+---
 
-## 🤝 Acuerdos del Equipo
-- **Metáfora Seleccionada:** "Agenda Compartida Digital", priorizando la gestión temporal sobre la espacial.
-- **Enfoque de Diseño:** Eficiencia móvil (uso con una mano) y claridad en la retroalimentación.
-- **Herramientas:** Uso de GitHub para versionamiento colaborativo y documentación iterativa.
+## 🎯 Métricas Clave de la Evaluación (Unidad 3)
+-   **Tasa de Éxito:** 80% (4/5 usuarios completaron reserva sin ayuda)
+-   **Puntaje SUS:** 67/100 (Límite inferior de usabilidad aceptable)
+-   **Accesibilidad:** 3 hallazgos WCAG 2.1 AA identificados y priorizados
+-   **Iteraciones:** 3 cambios de diseño justificados implementados en prototipo web
 
 ## 📚 Referencias Bibliográficas
-- Rogers, Y., Sharp, H., & Preece, J. (2023). *Interaction design: Beyond human-computer interaction* (6ª ed.). Wiley.
-- Gabriel-Petit, P. (2025). *Designing information architecture*. Packt Publishing.
+-   Gabriel-Petit, P. (2025). *Designing information architecture*. Packt Publishing.
+-   Nielsen, J. (1994). *Usability Engineering*. Morgan Kaufmann.
+-   Rogers, Y., Sharp, H., & Preece, J. (2023). *Interaction Design: Beyond Human-Computer Interaction* (6ª ed.). Wiley.
+-   Sauro, J. (2011). *A Practical Guide to the System Usability Scale*. MeasuringU.
+-   W3C. (2018). *Web Content Accessibility Guidelines (WCAG) 2.1*. https://www.w3.org/TR/WCAG21/
 
 ---
-*Proyecto desarrollado para el ramo Interacción Humano-Computador - Universidad Mayor.*
-
----
-
-## 🔄 Unidad 3: Evaluación e Iteración (Diciembre 2026)
-Este repositorio ha evolucionado para incluir la fase de validación empírica del prototipo CO-HUB. Se evaluó la solución diseñada en la Unidad 2 mediante pruebas con usuarios reales, heurísticas de Nielsen y estándares WCAG 2.1 AA.
-
-### 📄 Nuevos Entregables
-- **[📑 Informe de Evaluación Integral](docs/Castro-Paredes-Eduardo-IHC-Trabajo-Unidad-03.pdf)**: Documento completo con planificación, métricas (SUS 67/100, Tasa de Éxito 80%), análisis cualitativo/cuantitativo y propuestas de rediseño justificadas.
-- **[💻 Prototipo Web Funcional](web-app/)**: Implementación en HTML/CSS/JS del flujo de reserva, incluyendo iteraciones basadas en hallazgos de usabilidad (feedback visual, contraste WCAG AA, modal personalizado).
-- **[📸 Evidencias de Evaluación](evidence/)**: Registro fotográfico de sesiones de prueba, capturas de herramientas de accesibilidad (WebAIM) y mockups comparativos "Antes vs. Después".
-- -   `/video-sesion-usabilidad/`: Carpeta dedicada al registro audiovisual de las sesiones de prueba de usabilidad moderada. Contiene la grabación completa de la interacción táctil y verbalizaciones de los participantes, sirviendo como evidencia primaria irrefutable de la ejecución rigurosa de la evaluación (Criterio 3 Rúbrica).
-
-### 🔗 Trazabilidad con Unidad 2
-La evaluación se realizó directamente sobre el artefacto definido en [Castro-Paredes-Eduardo-IHC-Trabajo-Unidad-02.pdf](docs/Castro-Paredes-Eduardo-IHC-Trabajo-Unidad-02.pdf), validando los principios de Diseño Emocional y Modelo Conceptual previamente establecidos. Los hallazgos críticos (ej: falta de feedback en filtros, alert nativos) surgieron de confrontar ese diseño teórico con el uso real.
-
-### 🛠️ Mejoras Implementadas tras Evaluación
-| Hallazgo Crítico | Solución Iterada | Estado |
-| :--- | :--- | :--- |
-| Contraste insuficiente en filtros (2.8:1) | Ajuste a tono #00827E (4.67:1) cumpliendo WCAG AA | ✅ Implementado en `web-app/style.css` |
-| Alert nativo rompe inmersión | Modal personalizado integrado con diseño CO-HUB | ✅ Implementado en `web-app/script.js` |
-| Falta de feedback inmediato en filtros | Estado visual activo + contador "0 salas" contextual | ✅ Implementado en `web-app/script.js` |
+*Proyecto desarrollado para el ramo Interacción Humano-Computador - Universidad Mayor. Diciembre 2026.*

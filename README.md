@@ -64,6 +64,7 @@ Este repositorio ha evolucionado para incluir la fase de validación empírica d
 - **[📑 Informe de Evaluación Integral](docs/Castro-Paredes-Eduardo-IHC-Trabajo-Unidad-03.pdf)**: Documento completo con planificación, métricas (SUS 67/100, Tasa de Éxito 80%), análisis cualitativo/cuantitativo y propuestas de rediseño justificadas.
 - **[💻 Prototipo Web Funcional](web-app/)**: Implementación en HTML/CSS/JS del flujo de reserva, incluyendo iteraciones basadas en hallazgos de usabilidad (feedback visual, contraste WCAG AA, modal personalizado).
 - **[📸 Evidencias de Evaluación](evidence/)**: Registro fotográfico de sesiones de prueba, capturas de herramientas de accesibilidad (WebAIM) y mockups comparativos "Antes vs. Después".
+- -   `/video-sesion-usabilidad/`: Carpeta dedicada al registro audiovisual de las sesiones de prueba de usabilidad moderada. Contiene la grabación completa de la interacción táctil y verbalizaciones de los participantes, sirviendo como evidencia primaria irrefutable de la ejecución rigurosa de la evaluación (Criterio 3 Rúbrica).
 
 ### 🔗 Trazabilidad con Unidad 2
 La evaluación se realizó directamente sobre el artefacto definido en [Castro-Paredes-Eduardo-IHC-Trabajo-Unidad-02.pdf](docs/Castro-Paredes-Eduardo-IHC-Trabajo-Unidad-02.pdf), validando los principios de Diseño Emocional y Modelo Conceptual previamente establecidos. Los hallazgos críticos (ej: falta de feedback en filtros, alert nativos) surgieron de confrontar ese diseño teórico con el uso real.
